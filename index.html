@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WeathARRR ☠️🌧️</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Optional: Tailwind config for a quick pirate-ish accent color -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pirate: {
+              50: "#f6f5f1",
+              100: "#e7e3d8",
+              200: "#cfc6ad",
+              300: "#b6a780",
+              400: "#9f8b5b",
+              500: "#836f43",
+              600: "#695835",
+              700: "#52442a",
+              800: "#3b301e",
+              900: "#241d12"
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Inter font (optional, looks clean) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen bg-pirate-900 text-gray-100">
+  <header class="py-10 text-center">
+    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight">
+      Weath<span class="text-pirate-400">ARRR</span> ☠️
+    </h1>
+    <p class="mt-3 text-pirate-200 max-w-xl mx-auto">
+      Hoist the sails and chart yer forecast, matey.
+    </p>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 pb-20">
+    <!-- Search Card -->
+    <section class="bg-pirate-800/60 backdrop-blur-sm rounded-xl p-6 shadow-lg">
+      <form id="search-form" class="flex flex-col sm:flex-row gap-3 flex-wrap">
+        <input
+          id="city-input"
+          type="text"
+          placeholder="Enter yer city (e.g., Stockton)"
+          class="flex-1 px-4 py-3 rounded-lg bg-pirate-700 border border-pirate-600 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pirate-400"
+          autocomplete="off"
+          required
+        />
+
+        <select
+          id="state-input"
+          class="w-full sm:w-36 px-4 py-3 rounded-lg bg-pirate-700 border border-pirate-600 text-white focus:outline-none focus:ring-2 focus:ring-pirate-400"
+          required
+        >
+          <option value="" disabled selected>Select State</option>
+          <option value="AL">AL</option>
+          <option value="AK">AK</option>
+          <option value="AZ">AZ</option>
+          <option value="AR">AR</option>
+          <option value="CA">CA</option>
+          <option value="CO">CO</option>
+          <option value="CT">CT</option>
+          <option value="DE">DE</option>
+          <option value="FL">FL</option>
+          <option value="GA">GA</option>
+          <option value="HI">HI</option>
+          <option value="ID">ID</option>
+          <option value="IL">IL</option>
+          <option value="IN">IN</option>
+          <option value="IA">IA</option>
+          <option value="KS">KS</option>
+          <option value="KY">KY</option>
+          <option value="LA">LA</option>
+          <option value="ME">ME</option>
+          <option value="MD">MD</option>
+          <option value="MA">MA</option>
+          <option value="MI">MI</option>
+          <option value="MN">MN</option>
+          <option value="MS">MS</option>
+          <option value="MO">MO</option>
+          <option value="MT">MT</option>
+          <option value="NE">NE</option>
+          <option value="NV">NV</option>
+          <option value="NH">NH</option>
+          <option value="NJ">NJ</option>
+          <option value="NM">NM</option>
+          <option value="NY">NY</option>
+          <option value="NC">NC</option>
+          <option value="ND">ND</option>
+          <option value="OH">OH</option>
+          <option value="OK">OK</option>
+          <option value="OR">OR</option>
+          <option value="PA">PA</option>
+          <option value="RI">RI</option>
+          <option value="SC">SC</option>
+          <option value="SD">SD</option>
+          <option value="TN">TN</option>
+          <option value="TX">TX</option>
+          <option value="UT">UT</option>
+          <option value="VT">VT</option>
+          <option value="VA">VA</option>
+          <option value="WA">WA</option>
+          <option value="WV">WV</option>
+          <option value="WI">WI</option>
+          <option value="WY">WY</option>
+        </select>
+
+        <button
+          type="submit"
+          class="px-6 py-3 rounded-lg bg-pirate-500 hover:bg-pirate-400 text-white font-semibold transition w-full sm:w-auto"
+        >
+          Fetch the Skies 🌬️
+        </button>
+      </form>
+
+      <!-- Status / Errors -->
+      <div id="status" class="mt-4 hidden text-sm"></div>
+    </section>
+
+    <!-- Current Weather -->
+    <section id="current-weather" class="mt-8 hidden bg-pirate-800/60 rounded-xl p-6 shadow-lg"></section>
+
+    <!-- Forecast -->
+    <section id="forecast" class="mt-8 hidden">
+      <h2 class="text-2xl font-bold mb-4">5-Day ForARRRcast</h2>
+      <div id="forecast-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4"></div>
+    </section>
+  </main>
+
+  <footer class="py-6 text-center text-pirate-400 text-sm">
+    Built with grog, grit, and JavaScript. 🏴‍☠️
+  </footer>
+
+  <script defer src="script.js"></script>
+</body>
+</html>
